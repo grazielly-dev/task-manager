@@ -1,0 +1,17 @@
+<mat-toolbar color="primary" class="app-toolbar">
+  <mat-icon class="logo-icon">task_alt</mat-icon>
+  <span class="app-title">Task Manager</span>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/tasks" routerLinkActive="active-link">
+    <mat-icon>list</mat-icon>
+    Tarefas
+  </a>
+  <a mat-raised-button color="accent" routerLink="/tasks/new" class="new-task-btn">
+    <mat-icon>add</mat-icon>
+    Nova Tarefa
+  </a>
+</mat-toolbar>
+
+<main class="app-content">
+  <router-outlet />
+</main>

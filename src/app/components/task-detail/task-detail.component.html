@@ -1,0 +1,95 @@
+<div class="detail-container" *ngIf="task">
+  <div class="detail-header">
+    <button mat-button (click)="back()" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+      Voltar à lista
+    </button>
+  </div>
+
+  <mat-card class="detail-card">
+    <mat-card-header>
+      <div class="header-content">
+        <div class="title-section">
+          <div class="badges">
+            <span class="badge priority-badge priority-{{ task.priority }}">
+              <mat-icon>flag</mat-icon>
+              Prioridade {{ getPriorityLabel(task.priority) }}
+            </span>
+            <span class="badge status-badge status-{{ task.status }}">
+              {{ getStatusLabel(task.status) }}
+            </span>
+            <span *ngIf="isOverdue()" class="badge overdue-badge">
+              <mat-icon>warning</mat-icon>
+              Atrasada
+            </span>
+          </div>
+          <h1 class="task-title" [class.completed]="task.status === 'completed'">{{ task.title }}</h1>
+        </div>
+        <div class="action-buttons">
+          <button mat-stroked-button (click)="edit()">
+            <mat-icon>edit</mat-icon>
+            Editar
+          </button>
+          <button mat-stroked-button color="warn" (click)="delete()">
+            <mat-icon>delete</mat-icon>
+            Excluir
+          </button>
+        </div>
+      </div>
+    </mat-card-header>
+
+    <mat-divider></mat-divider>
+
+    <mat-card-content>
+      <div class="content-grid">
+        <div class="description-section">
+          <h3><mat-icon>description</mat-icon> Descrição</h3>
+          <p>{{ task.description }}</p>
+        </div>
+
+        <div class="meta-section">
+          <h3><mat-icon>info</mat-icon> Informações</h3>
+
+          <div class="meta-item">
+            <span class="meta-label">Criada em</span>
+            <span class="meta-value">{{ task.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Atualizada em</span>
+            <span class="meta-value">{{ task.updatedAt | date:'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+          <div class="meta-item" *ngIf="task.dueDate">
+            <span class="meta-label">Vencimento</span>
+            <span class="meta-value" [class.overdue-text]="isOverdue()">
+              {{ task.dueDate | date:'dd/MM/yyyy' }}
+            </span>
+          </div>
+
+          <mat-divider class="section-divider"></mat-divider>
+
+          <h3><mat-icon>swap_horiz</mat-icon> Alterar Status</h3>
+          <div class="status-actions">
+            <button mat-stroked-button class="status-btn pending"
+              [class.active]="task.status === 'pending'"
+              (click)="changeStatus('pending')">
+              <mat-icon>hourglass_empty</mat-icon>
+              Pendente
+            </button>
+            <button mat-stroked-button class="status-btn in-progress"
+              [class.active]="task.status === 'in-progress'"
+              (click)="changeStatus('in-progress')">
+              <mat-icon>sync</mat-icon>
+              Em Andamento
+            </button>
+            <button mat-stroked-button class="status-btn completed"
+              [class.active]="task.status === 'completed'"
+              (click)="changeStatus('completed')">
+              <mat-icon>check_circle</mat-icon>
+              Concluída
+            </button>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

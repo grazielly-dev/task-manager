@@ -1,0 +1,95 @@
+<div class="form-container">
+  <mat-card class="form-card">
+    <mat-card-header>
+      <div class="form-header">
+        <div class="header-icon" [class.edit-mode]="isEditMode">
+          <mat-icon>{{ isEditMode ? 'edit_note' : 'add_task' }}</mat-icon>
+        </div>
+        <div>
+          <h2>{{ isEditMode ? 'Editar Tarefa' : 'Nova Tarefa' }}</h2>
+          <p class="subtitle">{{ isEditMode ? 'Atualize os dados da tarefa' : 'Preencha os dados da nova tarefa' }}</p>
+        </div>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="task-form">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Título da Tarefa</mat-label>
+          <mat-icon matPrefix>title</mat-icon>
+          <input matInput formControlName="title" placeholder="Ex: Implementar autenticação" maxlength="100" />
+          @if (form.get('title')?.invalid && form.get('title')?.touched) {
+            <mat-error>{{ getErrorMessage('title') }}</mat-error>
+          }
+          <mat-hint align="end">{{ form.get('title')?.value?.length || 0 }}/100</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Descrição</mat-label>
+          <mat-icon matPrefix>description</mat-icon>
+          <textarea matInput formControlName="description" placeholder="Descreva o que precisa ser feito..."
+            rows="4" maxlength="500"></textarea>
+          @if (form.get('description')?.invalid && form.get('description')?.touched) {
+            <mat-error>{{ getErrorMessage('description') }}</mat-error>
+          }
+          <mat-hint align="end">{{ form.get('description')?.value?.length || 0 }}/500</mat-hint>
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Prioridade</mat-label>
+            <mat-icon matPrefix>flag</mat-icon>
+            <mat-select formControlName="priority">
+              <mat-option value="high">
+                <span class="option-high">🔴 Alta</span>
+              </mat-option>
+              <mat-option value="medium">
+                <span class="option-medium">🟡 Média</span>
+              </mat-option>
+              <mat-option value="low">
+                <span class="option-low">🟢 Baixa</span>
+              </mat-option>
+            </mat-select>
+            @if (form.get('priority')?.invalid && form.get('priority')?.touched) {
+              <mat-error>{{ getErrorMessage('priority') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Status</mat-label>
+            <mat-icon matPrefix>info</mat-icon>
+            <mat-select formControlName="status">
+              <mat-option value="pending">⏳ Pendente</mat-option>
+              <mat-option value="in-progress">🔄 Em Andamento</mat-option>
+              <mat-option value="completed">✅ Concluída</mat-option>
+            </mat-select>
+            @if (form.get('status')?.invalid && form.get('status')?.touched) {
+              <mat-error>{{ getErrorMessage('status') }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Data de Vencimento (opcional)</mat-label>
+          <mat-icon matPrefix>event</mat-icon>
+          <input matInput [matDatepicker]="picker" formControlName="dueDate" placeholder="DD/MM/AAAA" />
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions class="form-actions">
+      <button mat-stroked-button type="button" (click)="onCancel()">
+        <mat-icon>arrow_back</mat-icon>
+        Cancelar
+      </button>
+      <button mat-raised-button color="primary" type="submit" (click)="onSubmit()" [disabled]="form.invalid">
+        <mat-icon>{{ isEditMode ? 'save' : 'add_task' }}</mat-icon>
+        {{ isEditMode ? 'Salvar Alterações' : 'Criar Tarefa' }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

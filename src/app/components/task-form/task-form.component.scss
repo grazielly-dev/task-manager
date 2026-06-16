@@ -1,0 +1,92 @@
+.form-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.form-card {
+  border-radius: 16px !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.1) !important;
+
+  mat-card-header {
+    padding: 24px 24px 0;
+  }
+
+  mat-card-content {
+    padding: 20px 24px !important;
+  }
+}
+
+.form-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  .header-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #3F51B5, #5C6BC0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    &.edit-mode {
+      background: linear-gradient(135deg, #FF7043, #FF8A65);
+    }
+
+    mat-icon {
+      color: white;
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  h2 {
+    margin: 0 0 4px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #212121;
+  }
+
+  .subtitle {
+    margin: 0;
+    color: #888;
+    font-size: 0.875rem;
+  }
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.full-width { width: 100%; }
+
+.form-row {
+  display: flex;
+  gap: 16px;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+  }
+}
+
+.half-width { flex: 1; }
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px 24px !important;
+
+  button {
+    min-width: 140px;
+    height: 44px;
+    border-radius: 8px !important;
+  }
+}

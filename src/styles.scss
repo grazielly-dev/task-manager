@@ -1,0 +1,22 @@
+@use '@angular/material' as mat;
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #bbb; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #999; }
+
+/* Angular Material overrides */
+.mat-mdc-card { box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important; }
+.mat-mdc-form-field { width: 100%; }
+.mat-mdc-snack-bar-container { border-radius: 8px !important; }

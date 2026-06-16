@@ -1,0 +1,164 @@
+<div class="task-list-container">
+  <!-- Header Stats -->
+  <div class="stats-bar">
+    <div class="stat-card stat-pending" (click)="onStatusFilter('pending')">
+      <mat-icon>hourglass_empty</mat-icon>
+      <span class="stat-number">{{ pendingCount() }}</span>
+      <span class="stat-label">Pendentes</span>
+    </div>
+    <div class="stat-card stat-progress" (click)="onStatusFilter('in-progress')">
+      <mat-icon>sync</mat-icon>
+      <span class="stat-number">{{ inProgressCount() }}</span>
+      <span class="stat-label">Em Andamento</span>
+    </div>
+    <div class="stat-card stat-done" (click)="onStatusFilter('completed')">
+      <mat-icon>check_circle</mat-icon>
+      <span class="stat-number">{{ completedCount() }}</span>
+      <span class="stat-label">Concluídas</span>
+    </div>
+    <div class="stat-card stat-total" (click)="onStatusFilter('all')">
+      <mat-icon>assignment</mat-icon>
+      <span class="stat-number">{{ filteredTasks().length }}</span>
+      <span class="stat-label">Total</span>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <mat-card class="filters-card">
+    <div class="filters-row">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Buscar tarefas...</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput [value]="searchTerm()" (input)="onSearchChange($any($event.target).value)" />
+        @if (searchTerm()) {
+          <button matSuffix mat-icon-button (click)="onSearchChange('')">
+            <mat-icon>close</mat-icon>
+          </button>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Status</mat-label>
+        <mat-select [value]="filterStatus()" (selectionChange)="onStatusFilter($event.value)">
+          <mat-option value="all">Todos</mat-option>
+          <mat-option value="pending">Pendente</mat-option>
+          <mat-option value="in-progress">Em Andamento</mat-option>
+          <mat-option value="completed">Concluída</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Prioridade</mat-label>
+        <mat-select [value]="filterPriority()" (selectionChange)="onPriorityFilter($event.value)">
+          <mat-option value="all">Todas</mat-option>
+          <mat-option value="high">Alta</mat-option>
+          <mat-option value="medium">Média</mat-option>
+          <mat-option value="low">Baixa</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      @if (searchTerm() || filterStatus() !== 'all' || filterPriority() !== 'all') {
+        <button mat-stroked-button (click)="clearFilters()" class="clear-btn">
+          <mat-icon>filter_alt_off</mat-icon>
+          Limpar filtros
+        </button>
+      }
+    </div>
+  </mat-card>
+
+  <!-- Task Grid -->
+  @if (filteredTasks().length === 0) {
+    <div class="empty-state">
+      <mat-icon class="empty-icon">inbox</mat-icon>
+      <h3>Nenhuma tarefa encontrada</h3>
+      <p>Crie uma nova tarefa ou ajuste os filtros de busca.</p>
+      <a mat-raised-button color="primary" routerLink="/tasks/new">
+        <mat-icon>add</mat-icon>
+        Criar primeira tarefa
+      </a>
+    </div>
+  } @else {
+    <div class="task-grid">
+      @for (task of filteredTasks(); track task.id) {
+        <mat-card class="task-card" [class.completed-card]="task.status === 'completed'" (click)="viewTask(task)">
+          <mat-card-header>
+            <div class="card-header-content">
+              <div class="badges">
+                <span class="badge priority-badge" [class]="getPriorityClass(task.priority)">
+                  <mat-icon>{{ task.priority === 'high' ? 'keyboard_double_arrow_up' : task.priority === 'medium' ? 'remove' : 'keyboard_double_arrow_down' }}</mat-icon>
+                  {{ getPriorityLabel(task.priority) }}
+                </span>
+                <span class="badge status-badge" [class]="getStatusClass(task.status)">
+                  {{ getStatusLabel(task.status) }}
+                </span>
+                @if (isOverdue(task)) {
+                  <span class="badge overdue-badge">
+                    <mat-icon>warning</mat-icon>
+                    Atrasada
+                  </span>
+                }
+              </div>
+              <button mat-icon-button [matMenuTriggerFor]="menu" (click)="$event.stopPropagation()" class="menu-btn">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item (click)="viewTask(task)">
+                  <mat-icon>visibility</mat-icon>
+                  Ver detalhes
+                </button>
+                <button mat-menu-item (click)="editTask(task, $event)">
+                  <mat-icon>edit</mat-icon>
+                  Editar
+                </button>
+                <mat-divider />
+                @if (task.status !== 'pending') {
+                  <button mat-menu-item (click)="changeStatus(task, 'pending', $event)">
+                    <mat-icon>hourglass_empty</mat-icon>
+                    Marcar Pendente
+                  </button>
+                }
+                @if (task.status !== 'in-progress') {
+                  <button mat-menu-item (click)="changeStatus(task, 'in-progress', $event)">
+                    <mat-icon>sync</mat-icon>
+                    Marcar Em Andamento
+                  </button>
+                }
+                @if (task.status !== 'completed') {
+                  <button mat-menu-item (click)="changeStatus(task, 'completed', $event)">
+                    <mat-icon>check_circle</mat-icon>
+                    Marcar Concluída
+                  </button>
+                }
+                <mat-divider />
+                <button mat-menu-item class="delete-option" (click)="deleteTask(task, $event)">
+                  <mat-icon>delete</mat-icon>
+                  Excluir
+                </button>
+              </mat-menu>
+            </div>
+          </mat-card-header>
+
+          <mat-card-content>
+            <h3 class="task-title" [class.completed-title]="task.status === 'completed'">{{ task.title }}</h3>
+            <p class="task-description">{{ task.description }}</p>
+          </mat-card-content>
+
+          <mat-card-footer>
+            <div class="card-footer">
+              @if (task.dueDate) {
+                <span class="due-date" [class.overdue]="isOverdue(task)">
+                  <mat-icon>event</mat-icon>
+                  {{ task.dueDate | date:'dd/MM/yyyy' }}
+                </span>
+              }
+              <span class="created-date">
+                <mat-icon>schedule</mat-icon>
+                {{ task.createdAt | date:'dd/MM/yy' }}
+              </span>
+            </div>
+          </mat-card-footer>
+        </mat-card>
+      }
+    </div>
+  }
+</div>
