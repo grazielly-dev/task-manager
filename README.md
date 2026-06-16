@@ -4,12 +4,12 @@ Sistema de gerenciamento de tarefas construído com Angular 19, Angular Material
 
 Funcionalidades
 
-- Listar tarefas** com filtros por status, prioridade e busca por texto
-- Criar tarefa** com formulário reativo validado
-- Editar tarefa** com preenchimento automático dos dados existentes
-- Excluir tarefa** com diálogo de confirmação
-- Visualizar detalhes** e alterar status diretamente
-- Cards com estatísticas** (Pendentes, Em Andamento, Concluídas)
+- Listar tarefas com filtros por status, prioridade e busca por texto
+- Criar tarefa com formulário reativo validado
+- Editar tarefa com preenchimento automático dos dados existentes
+- Excluir tarefa com diálogo de confirmação
+- Visualizar detalhes e alterar status diretamente
+- Cards com estatísticas (Pendentes, Em Andamento, Concluídas)
 
 Tecnologias Utilizadas
 
